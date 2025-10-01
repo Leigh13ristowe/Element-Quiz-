@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elements Quiz – Find Your Element</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Elements Quiz – Find Your Element</h1>
+  <div class="card" id="quiz"></div>
+  <div style="text-align:center;">
+    <button id="submitBtn">See My Element</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+  <div class="card results" id="results">
+    <h2>Your Result</h2>
+    <div id="winner"></div>
+    <div id="details"></div>
+  </div>
+<script>
+const questions = [
+  {q:"1) How do you handle stress?", o:[
+    {text:"I thrive under pressure and perform even better.", type:"YELLOW"},
+    {text:"I retreat and need emotional space to recover.", type:"BLUE"},
+    {text:"I break things down logically and solve them step by step.", type:"GREY"},
+    {text:"I stay grounded by seeking balance and social support.", type:"GREEN"},
+    {text:"I carefully analyze and plan my choices.", type:"RED"}]},
+  {q:"2) What’s your ideal workout?", o:[
+    {text:"A long, structured endurance session with precise tracking.", type:"GREY"},
+    {text:"Explosive, heavy lifting or sprinting—full power, all the time.", type:"RED"},
+    {text:"A balanced routine with strength, mobility, and endurance.", type:"GREEN"},
+    {text:"Controlled, focused exercises with a strong mind-muscle connection.", type:"BLUE"},
+    {text:"Fast, skill-based, high-intensity movement that keeps me engaged.", type:"YELLOW"}]},
+  {q:"3) How do you respond to competition?", o:[
+    {text:"I strategize carefully to outthink my opponents.", type:"GREY"},
+    {text:"I must dominate and prove I’m the best.", type:"RED"},
+    {text:"I enjoy competition but also value teamwork.", type:"GREEN"},
+    {text:"I prefer competing with myself rather than others.", type:"BLUE"},
+    {text:"I use speed and adaptability to gain the edge.", type:"YELLOW"}]},
+  {q:"4) What environment makes you feel most alive?", o:[
+    {text:"A dynamic, constantly changing environment.", type:"YELLOW"},
+    {text:"A peaceful and introspective environment.", type:"BLUE"},
+    {text:"A structured, orderly space.", type:"GREY"},
+    {text:"A high-pressure setting where I can take charge.", type:"RED"},
+    {text:"A friendly, supportive environment.", type:"GREEN"}]},
+  {q:"5) How do you approach high-risk situations?", o:[
+    {text:"I jump in without hesitation—high risk, high reward.", type:"RED"},
+    {text:"I react fast, adjusting instantly.", type:"YELLOW"},
+    {text:"I analyze every possible outcome before deciding.", type:"GREY"},
+    {text:"I weigh the risks and choose the safest option.", type:"GREEN"},
+    {text:"I avoid unnecessary risks and prefer careful control.", type:"BLUE"}]},
+  {q:"6) What’s your decision-making style?", o:[
+    {text:"Quick and instinctual—I act immediately.", type:"RED"},
+    {text:"Fast but calculated—I adjust as I go.", type:"YELLOW"},
+    {text:"I consider all perspectives before deciding.", type:"GREEN"},
+    {text:"I follow my emotions and intuition.", type:"BLUE"},
+    {text:"I carefully analyze and plan my choices.", type:"GREY"}]},
+  {q:"7) What kind of entertainment do you prefer?", o:[
+    {text:"Fast-paced sports or skill-driven challenges.", type:"YELLOW"},
+    {text:"Action-packed movies or thrillers.", type:"RED"},
+    {text:"Artistic or deeply emotional stories.", type:"BLUE"},
+    {text:"Social activities or adventures.", type:"GREEN"},
+    {text:"Strategy games, puzzles, or documentaries.", type:"GREY"}]},
+  {q:"8) How do you prefer to recover after a workout?", o:[
+    {text:"I don’t! I just go again.", type:"RED"},
+    {text:"A quick recovery session before moving on.", type:"YELLOW"},
+    {text:"Yoga, stretching, or deep relaxation.", type:"BLUE"},
+    {text:"A balance of rest and light movement.", type:"GREEN"},
+    {text:"A structured recovery routine with precise tracking.", type:"GREY"}]},
+  {q:"9) What type of mindset do you have?", o:[
+    {text:"A growth mindset—I take everything as a learning experience.", type:"YELLOW"},
+    {text:"A strategic mindset—I think long-term.", type:"GREY"},
+    {text:"A winner’s mentality—I must dominate.", type:"RED"},
+    {text:"A high-performance mindset—I adapt to challenges.", type:"GREEN"},
+    {text:"An emotional mindset—I follow what feels right.", type:"BLUE"}]},
+  {q:"10) What is your biggest strength?", o:[
+    {text:"My speed and adaptability.", type:"YELLOW"},
+    {text:"My ability to connect with and understand people.", type:"GREEN"},
+    {text:"My logic, planning, and consistency.", type:"GREY"},
+    {text:"My drive and intensity.", type:"RED"},
+    {text:"My emotional depth and intuition.", type:"BLUE"}]},
+  {q:"11) How do you handle failure?", o:[
+    {text:"I push harder and use failure as a lesson.", type:"RED"},
+    {text:"I get angry but use it to fuel me.", type:"YELLOW"},
+    {text:"I seek feedback and adjust based on it.", type:"GREY"},
+    {text:"It really affects me emotionally, but I try to move on.", type:"BLUE"},
+    {text:"I analyze exactly what went wrong and correct it.", type:"GREEN"}]},
+  {q:"12) What do you value most in life?", o:[
+    {text:"Mastery and proving myself through skill.", type:"YELLOW"},
+    {text:"Meaning and self-expression.", type:"BLUE"},
+    {text:"Knowledge and structure.", type:"GREY"},
+    {text:"Relationships and connection.", type:"GREEN"},
+    {text:"Success and achievement.", type:"RED"}]},
+  {q:"13) How do you relax?", o:[
+    {text:"I need something active to burn off energy.", type:"RED"},
+    {text:"I do something exciting or competitive.", type:"YELLOW"},
+    {text:"I prefer peaceful, calming activities.", type:"BLUE"},
+    {text:"I unwind with structure, like reading.", type:"GREY"},
+    {text:"I relax with people I enjoy being around.", type:"GREEN"}]},
+  {q:"14) Your emotional state most often?", o:[
+    {text:"Confident, energetic, and always ready for action.", type:"RED"},
+    {text:"Thoughtful and analytical.", type:"GREY"},
+    {text:"Intense and passionate.", type:"YELLOW"},
+    {text:"Deeply emotional and reflective.", type:"BLUE"},
+    {text:"Stable and easygoing.", type:"GREEN"}]},
+  {q:"15) How do you see yourself in a team?", o:[
+    {text:"The strategist and planner.", type:"GREY"},
+    {text:"The leader, pushing everyone to win.", type:"RED"},
+    {text:"The energetic playmaker.", type:"YELLOW"},
+    {text:"The reliable, supportive member.", type:"GREEN"},
+    {text:"The emotional support and motivator.", type:"BLUE"}]},
+  {q:"16) What’s your training mindset?", o:[
+    {text:"Train with strict plans and measured progress.", type:"GREY"},
+    {text:"Train to dominate with speed and power.", type:"YELLOW"},
+    {text:"Train for control and longevity.", type:"BLUE"},
+    {text:"Train consistently and stay balanced.", type:"GREEN"},
+    {text:"Go hard or go home!", type:"RED"}]},
+  {q:"17) How do you react to unexpected challenges?", o:[
+    {text:"I power through them head-on.", type:"RED"},
+    {text:"I adapt instantly.", type:"YELLOW"},
+    {text:"I keep my cool and assess.", type:"GREY"},
+    {text:"I take my time to process emotionally.", type:"BLUE"},
+    {text:"I analyze outcomes and develop a strategy.", type:"GREEN"}]},
+  {q:"18) What’s your approach to winning?", o:[
+    {text:"Dominate and overpower my opponents.", type:"RED"},
+    {text:"Outsmart and outmaneuver with speed.", type:"YELLOW"},
+    {text:"Play fair and maintain balance.", type:"GREEN"},
+    {text:"Follow what feels right to me.", type:"BLUE"},
+    {text:"Plan ahead and execute flawlessly.", type:"GREY"}]},
+  {q:"19) Ideal free time?", o:[
+    {text:"Pushing myself to the limit.", type:"RED"},
+    {text:"Trying something new and exciting.", type:"YELLOW"},
+    {text:"Engaging in deep conversations.", type:"GREEN"},
+    {text:"Reflecting on personal growth.", type:"BLUE"},
+    {text:"Learning or working on a project.", type:"GREY"}]},
+  {q:"20) How do you respond to setbacks?", o:[
+    {text:"I adjust and quickly move forward.", type:"YELLOW"},
+    {text:"I keep pushing until I overcome it.", type:"RED"},
+    {text:"I analyze and plan my next move carefully.", type:"GREY"},
+    {text:"I take my time to recover emotionally.", type:"BLUE"},
+    {text:"I seek support and find a way to improve.", type:"GREEN"}]},
+  {q:"21) What helps you perform at your best?", o:[
+    {text:"Fast feedback and high stakes.", type:"YELLOW"},
+    {text:"A clear goal to win.", type:"RED"},
+    {text:"A supportive team and steady routine.", type:"GREEN"},
+    {text:"A calm environment and time to settle.", type:"BLUE"},
+    {text:"A detailed plan and solid data.", type:"GREY"}]}
+];
+
+const quizDiv=document.getElementById('quiz');
+questions.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<p><b>${q.q}</b></p>`;
+  q.o.forEach((opt,j)=>{
+    d.innerHTML+=`<label><input type="radio" name="q${i}" value="${opt.type}"> ${opt.text}</label><br>`;
+  });
+  quizDiv.appendChild(d);
+});
+
+document.getElementById('submitBtn').onclick=()=>{
+  const answers=document.querySelectorAll('input:checked');
+  let counts={RED:0,YELLOW:0,BLUE:0,GREEN:0,GREY:0};
+  answers.forEach(a=>{
+    counts[a.value]++;
+  });
+  let top=Object.keys(counts).reduce((a,b)=>counts[a]>counts[b]?a:b);
+  const map={
+    RED:"🔴 Fire (Dopamine)",
+    YELLOW:"🟡 Lightning (Dopamine/Serotonin)",
+    BLUE:"🔵 Water (Serotonin)",
+    GREEN:"🟢 Earth (Acetylcholine)",
+    GREY:"⚪ Air (GABA)"
+  };
+  document.getElementById('winner').innerText="You are: "+map[top];
+  document.getElementById('details').innerText="Scores → Fire:"+counts.RED+" Lightning:"+counts.YELLOW+" Water:"+counts.BLUE+" Earth:"+counts.GREEN+" Air:"+counts.GREY;
+  document.getElementById('results').style.display="block";
+};
+document.getElementById('resetBtn').onclick=()=>{
+  document.querySelectorAll('input:checked').forEach(i=>i.checked=false);
+  document.getElementById('results').style.display="none";
+};
+</script>
+</body>
+</html>
